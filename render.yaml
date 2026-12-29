@@ -3,6 +3,7 @@ services:
     name: ai-study-backend
     runtime: node
     plan: free
+    region: singapore
     rootDir: backend
     buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
@@ -19,8 +20,7 @@ services:
       - { key: REDIS_HOST, sync: false }
       - { key: REDIS_PORT, sync: false }
       - { key: REDIS_PASSWORD, sync: false }
-      - { key: QDRANT_URL, sync: false }
-      - { key: QDRANT_API_KEY, sync: false }
+      - { key: QDRANT_URL, value: mysql }
       - { key: GEMINI_API_KEY, sync: false }
       - { key: ACCESS_TOKEN_SECRET, generateValue: true }
       - { key: REFRESH_TOKEN_SECRET, generateValue: true }
